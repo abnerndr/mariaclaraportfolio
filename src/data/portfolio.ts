@@ -24,9 +24,9 @@ export const contact: Contact = {
 
 export const profile = {
   name: 'Maria Clara Pellegrini',
-  role: 'Designer gráfica',
+  role: 'Marketing digital e maquiagem',
   tagline:
-    'Transformando ideias em identidades visuais marcantes, estratégicas e cheias de personalidade.',
+    'Transformando ideias em conteúdos marcantes, estratégicos e cheios de personalidade.',
   location: 'Monte Alto, SP',
 };
 

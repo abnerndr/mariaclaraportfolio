@@ -2,7 +2,9 @@
 
 Base: `portf_lio_design_gr_fico_maria_clara_pellegrini.md`. Onde divergem, vale este documento (aprovado na conversa de 2026-12-28).
 
-**Para quê:** atrair clientes de design gráfico; maquiagem aparece como diferencial.
+**Para quê:** atrair clientes de marketing digital; maquiagem aparece como diferencial.
+
+> Correção de 2026-12-28: ela trabalha com marketing digital e é maquiadora, não designer gráfica. Isso vale sobre as menções a design gráfico abaixo e na especificação original.
 
 ## O que a página tem
 1. **Capa** rosa `#FF1F7D`, "PORTFOLIO" gigante (PORT sólido, FOLIO vazado), retrato `eu.jpeg`, botões "Ver projetos" e "Falar no WhatsApp".

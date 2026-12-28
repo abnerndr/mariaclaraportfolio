@@ -6,9 +6,9 @@ const syne = Syne({ subsets: ['latin'], weight: '800', variable: '--font-syne' }
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'Maria Clara Pellegrini | Designer gráfica',
+  title: 'Maria Clara Pellegrini | Marketing digital e maquiagem',
   description:
-    'Portfólio de Maria Clara Pellegrini, designer gráfica em Monte Alto, SP: posts, vídeos para redes sociais e direção estética.',
+    'Portfólio de Maria Clara Pellegrini, marketing digital e maquiagem em Monte Alto, SP: posts e vídeos para redes sociais e trabalhos de maquiagem.',
 };
 
 export const viewport: Viewport = { themeColor: '#FF1F7D' };

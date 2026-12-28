@@ -5,7 +5,7 @@ import { contactLinks } from '@/lib/contact';
 
 const strengths = [
   {
-    title: 'Design estratégico',
+    title: 'Conteúdo estratégico',
     text: 'Cada peça começa pela mensagem: o que precisa ser visto primeiro e o que a pessoa deve fazer depois.',
   },
   {
@@ -62,7 +62,7 @@ export default function Page() {
           <p className="mt-4 text-lg font-semibold">{profile.role}</p>
           <p className="mt-3 max-w-[42ch] text-lg leading-relaxed font-medium lg:text-xl lg:leading-relaxed">{profile.tagline}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#design" className="bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white hover:text-ink">
+            <a href="#posts" className="bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white hover:text-ink">
               Ver projetos
             </a>
             {whatsapp && (
@@ -77,14 +77,13 @@ export default function Page() {
       <main>
         <section className={`${section} grid items-center gap-12 lg:grid-cols-[1fr_24rem] lg:gap-20`}>
           <div>
-            <h2 className={heading}>Design gráfico com olhar treinado para cor, luz e proporção.</h2>
+            <h2 className={heading}>Marketing digital com olhar treinado para cor, luz e proporção.</h2>
             <div className="mt-8 max-w-[60ch] space-y-4 text-lg leading-relaxed">
               <p>
-                Maria Clara tem formação técnica em design gráfico e comunicação visual. Cria posts e vídeos para redes
-                sociais, da ideia à arte final.
+                Maria Clara trabalha com marketing digital. Cria posts e vídeos para redes sociais, da ideia à publicação.
               </p>
               <p>
-                Também é maquiadora, e isso aparece no design: na escolha da paleta, no equilíbrio da composição e na
+                Também é maquiadora, e isso aparece no conteúdo: na escolha das cores, no equilíbrio de cada imagem e na
                 atenção ao detalhe.
               </p>
             </div>
@@ -102,9 +101,9 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="design" className="scroll-mt-4 bg-ink text-white">
+        <section id="posts" className="scroll-mt-4 bg-ink text-white">
           <div className={section}>
-            <h2 className={heading}>Design para redes sociais</h2>
+            <h2 className={heading}>Posts para redes sociais</h2>
             {/* A coluna menor é calculada para as duas artes empilhadas terem a altura da maior. */}
             <div className="mt-12 grid gap-6 md:grid-cols-[1fr_calc((100%-2.7rem)/3)]">
               <MediaCard item={featured} sizes="(min-width: 768px) 66vw, 100vw" />

@@ -11,15 +11,15 @@ async function scrollThrough(page: Page) {
 test('mostra o nome e as três galerias completas', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maria Clara Pellegrini');
-  await expect(page.locator('#design button[data-media]')).toHaveCount(3);
+  await expect(page.locator('#posts button[data-media]')).toHaveCount(3);
   await expect(page.locator('#videos button[data-media]')).toHaveCount(4);
   await expect(page.locator('#maquiagem button[data-media]')).toHaveCount(5);
 });
 
-test('"Ver projetos" leva à seção de design', async ({ page }) => {
+test('"Ver projetos" leva à seção de posts', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Ver projetos' }).click();
-  await expect(page.locator('#design h2')).toBeInViewport();
+  await expect(page.locator('#posts h2')).toBeInViewport();
 });
 
 test('só mostra contatos que existem de verdade', async ({ page }) => {
@@ -76,3 +76,11 @@ for (const width of [320, 768, 1440, 1920]) {
     expect(right).toBeGreaterThan(width * 0.88);
   });
 }
+
+test('apresenta como marketing digital e maquiagem, nunca como designer', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('header')).toContainText('Marketing digital e maquiagem');
+  await expect(page).toHaveTitle('Maria Clara Pellegrini | Marketing digital e maquiagem');
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  expect(`${description} ${await page.locator('body').innerText()}`).not.toMatch(/design/i);
+});
