@@ -53,3 +53,20 @@ for (const [name, viewport] of Object.entries({
     });
   }
 }
+
+test('o contorno de foco é visível sobre fundo preto', async ({ page }) => {
+  await page.goto('/');
+  const outline = (el: Element) => getComputedStyle(el).outlineColor;
+  const card = page.locator('[data-media="por-tras"]');
+  await page.getByRole('link', { name: 'Ver projetos' }).focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(card).toBeFocused();
+  expect(await card.evaluate(outline)).toBe('rgb(255, 255, 255)');
+
+  await page.locator('[data-media="festival-de-bolo"]').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('dialog video')).toBeFocused();
+  expect(await page.locator('dialog video').evaluate(outline)).toBe('rgb(255, 255, 255)');
+});

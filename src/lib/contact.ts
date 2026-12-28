@@ -10,14 +10,20 @@ export type ContactLink = {
 export function contactLinks({ whatsapp, instagram, email }: Contact): ContactLink[] {
   const links: ContactLink[] = [];
 
-  const digits = whatsapp.replace(/\D/g, '');
-  if (digits) {
-    // DDD + número tem 10 ou 11 dígitos; acima disso o código do país já veio junto.
+  const digits = whatsapp.replace(/\D/g, '').replace(/^0+/, '');
+  // DDD + número tem 10 ou 11 dígitos; acima disso o código do país já veio junto.
+  // Com menos de 10 falta o DDD e o link não funcionaria.
+  if (digits.length >= 10) {
     const number = digits.length <= 11 ? `55${digits}` : digits;
     links.push({ kind: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${number}` });
   }
 
-  const handle = instagram.trim().replace(/^@/, '');
+  // Aceita @perfil, perfil ou o endereço completo copiado do navegador.
+  const handle = instagram
+    .trim()
+    .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '')
+    .replace(/^@/, '')
+    .replace(/[/?#].*$/, '');
   if (handle) {
     links.push({ kind: 'instagram', label: 'Instagram', href: `https://instagram.com/${handle}` });
   }

@@ -25,6 +25,9 @@
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
+  .bg-ink :focus-visible {
+    outline-color: #ffffff;
+  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

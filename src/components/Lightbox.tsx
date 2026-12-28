@@ -36,7 +36,7 @@ export function Lightbox({ item, onClose }: { item: MediaItem; onClose: () => vo
           <button
             type="button"
             onClick={close}
-            className="cursor-pointer px-4 py-2.5 font-semibold transition-colors hover:bg-white hover:text-ink focus-visible:outline-white"
+            className="cursor-pointer px-4 py-2.5 font-semibold transition-colors hover:bg-white hover:text-ink"
           >
             Fechar
           </button>
