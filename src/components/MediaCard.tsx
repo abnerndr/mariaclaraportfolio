@@ -1,0 +1,31 @@
+import Image from 'next/image';
+import type { MediaItem } from '@/data/portfolio';
+
+export function MediaCard({ item, sizes }: { item: MediaItem; sizes: string }) {
+  const isVideo = item.type === 'video';
+
+  return (
+    <button
+      type="button"
+      data-media={item.id}
+      aria-label={`${isVideo ? 'Assistir' : 'Ampliar'}: ${item.title}`}
+      className="group relative block w-full cursor-pointer bg-ink"
+    >
+      <Image
+        src={isVideo ? item.poster! : item.src}
+        alt={item.alt}
+        width={item.width}
+        height={item.height}
+        sizes={sizes}
+        className="block h-auto w-full transition-opacity duration-200 group-hover:opacity-85"
+      />
+      {isVideo && (
+        <span className="absolute bottom-3 left-3 grid size-12 place-items-center rounded-full bg-pink text-white">
+          <svg viewBox="0 0 24 24" className="ml-0.5 size-5" fill="currentColor" aria-hidden="true">
+            <path d="M6 4v16l14-8z" />
+          </svg>
+        </span>
+      )}
+    </button>
+  );
+}
