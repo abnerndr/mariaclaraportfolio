@@ -84,3 +84,8 @@ test('apresenta como marketing digital e maquiagem, nunca como designer', async 
   const description = await page.locator('meta[name="description"]').getAttribute('content');
   expect(`${description} ${await page.locator('body').innerText()}`).not.toMatch(/design/i);
 });
+
+test('lista os serviços pelo nome', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('main li h3')).toHaveText(['Criação de posts', 'Vídeos e reels', 'Maquiagem']);
+});

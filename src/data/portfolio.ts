@@ -26,7 +26,7 @@ export const profile = {
   name: 'Maria Clara Pellegrini',
   role: 'Marketing digital e maquiagem',
   tagline:
-    'Transformando ideias em conteúdos marcantes, estratégicos e cheios de personalidade.',
+    'Posts e vídeos que mostram o melhor da sua marca e aproximam você do cliente.',
   location: 'Monte Alto, SP',
 };
 
@@ -34,7 +34,7 @@ export const designItems: MediaItem[] = [
   {
     id: 'dia-do-maquiador',
     title: 'Dia do Maquiador',
-    description: 'Post comemorativo com lettering e composição de produto.',
+    description: 'Post de data comemorativa para marca de maquiagem.',
     alt: 'Post “Dia do maquiador, 13 de outubro”: lettering em tons nude com um pote de blush no lugar de uma letra, ao lado de uma mulher segurando pincéis.',
     type: 'image',
     src: '/portfolio/design/dia-do-maquiador.jpg',
@@ -44,7 +44,7 @@ export const designItems: MediaItem[] = [
   {
     id: 'por-tras',
     title: 'Por trás de cada maquiagem',
-    description: 'Post editorial em três faixas, com texto que conduz a leitura.',
+    description: 'Post que conta o valor da maquiagem além da técnica.',
     alt: 'Post com três closes de olhos maquiados empilhados e a frase “Por trás de cada maquiagem, existe uma mulher, uma história e um momento especial”.',
     type: 'image',
     src: '/portfolio/design/por-tras.jpg',
@@ -54,7 +54,7 @@ export const designItems: MediaItem[] = [
   {
     id: 'privilegio',
     title: 'Que privilégio é fazer o que amo',
-    description: 'Post de marca para a Maria Clara Makeup.',
+    description: 'Post de marca que aproxima o público de quem faz.',
     alt: 'Post com a frase “Que privilégio é fazer o que amo e fazer parte de tantas histórias!” e o logotipo Maria Clara Makeup sobre um retrato emoldurado por folhas.',
     type: 'image',
     src: '/portfolio/design/privilegio.jpg',
@@ -67,7 +67,7 @@ export const videoItems: MediaItem[] = [
   {
     id: 'combo-formandas',
     title: 'Combo para formandas',
-    description: 'Vídeo de campanha: maquiagem e fotos para formatura.',
+    description: 'Campanha de formatura com maquiagem e fotos.',
     alt: 'Duas mulheres sorrindo, uma delas com câmera na mão, com o texto “fotos grátis”.',
     type: 'video',
     src: '/portfolio/videos/combo-formandas.mp4',
@@ -78,7 +78,7 @@ export const videoItems: MediaItem[] = [
   {
     id: 'festival-de-bolo',
     title: 'Festival de bolo',
-    description: 'Vídeo de divulgação para confeitaria.',
+    description: 'Divulgação para confeitaria, com convite para pedir pelo WhatsApp.',
     alt: 'Mulher na cozinha falando para a câmera, com o texto “Se você gosta de bolo, me escuta”.',
     type: 'video',
     src: '/portfolio/videos/festival-de-bolo.mp4',
@@ -89,7 +89,7 @@ export const videoItems: MediaItem[] = [
   {
     id: 'maquiei-uma-maquiadora',
     title: 'Maquiei uma maquiadora',
-    description: 'Vídeo de bastidores, do começo ao resultado final.',
+    description: 'Bastidores de um atendimento, do começo ao resultado.',
     alt: 'Mulher ruiva rindo na cadeira de maquiagem, com o texto “Maquiei uma maquiadora”.',
     type: 'video',
     src: '/portfolio/videos/maquiei-uma-maquiadora.mp4',
@@ -100,7 +100,7 @@ export const videoItems: MediaItem[] = [
   {
     id: 'passo-a-passo',
     title: 'Passo a passo de maquiagem',
-    description: 'Vídeo tutorial, da preparação da pele ao resultado.',
+    description: 'Tutorial da preparação da pele ao resultado.',
     alt: 'Mulher de cabelo escuro e batom vermelho mostrando a maquiagem pronta.',
     type: 'video',
     src: '/portfolio/videos/passo-a-passo.mp4',

@@ -3,18 +3,18 @@ import { MediaCard } from '@/components/MediaCard';
 import { contact, designItems, makeupItems, profile, videoItems, type MediaItem } from '@/data/portfolio';
 import { contactLinks } from '@/lib/contact';
 
-const strengths = [
+const services = [
   {
-    title: 'Conteúdo estratégico',
-    text: 'Cada peça começa pela mensagem: o que precisa ser visto primeiro e o que a pessoa deve fazer depois.',
+    title: 'Criação de posts',
+    text: 'Artes e textos para o feed: datas comemorativas, frases de marca e divulgação de produtos e serviços.',
   },
   {
-    title: 'Identidade consistente',
-    text: 'Cores, tipografia e tom iguais em todos os posts, para a marca ser reconhecida antes do logotipo.',
+    title: 'Vídeos e reels',
+    text: 'Campanhas, tutoriais e bastidores em formato vertical, com texto na tela e convite para a pessoa agir.',
   },
   {
-    title: 'Cor e proporção',
-    text: 'O cuidado com harmonia e detalhe que a maquiagem exige, aplicado à composição de cada arte.',
+    title: 'Maquiagem',
+    text: 'Produção para fotos, vídeos e eventos, com o acabamento que a câmera pede.',
   },
 ];
 
@@ -77,14 +77,15 @@ export default function Page() {
       <main>
         <section className={`${section} grid items-center gap-12 lg:grid-cols-[1fr_24rem] lg:gap-20`}>
           <div>
-            <h2 className={heading}>Marketing digital com olhar treinado para cor, luz e proporção.</h2>
+            <h2 className={heading}>Conteúdo para sua marca ser vista, lembrada e procurada.</h2>
             <div className="mt-8 max-w-[60ch] space-y-4 text-lg leading-relaxed">
               <p>
-                Maria Clara trabalha com marketing digital. Cria posts e vídeos para redes sociais, da ideia à publicação.
+                Maria Clara trabalha com marketing digital e cria posts e vídeos para redes sociais, da ideia à
+                publicação.
               </p>
               <p>
-                Também é maquiadora, e isso aparece no conteúdo: na escolha das cores, no equilíbrio de cada imagem e na
-                atenção ao detalhe.
+                Também é maquiadora. Por isso conhece o mercado da beleza por dentro e cuida de cor, luz e detalhe em
+                cada imagem.
               </p>
             </div>
           </div>
@@ -150,9 +151,9 @@ export default function Page() {
         </section>
 
         <section className={section}>
-          <h2 className={heading}>O que orienta cada peça</h2>
+          <h2 className={heading}>Como ela pode ajudar</h2>
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
-            {strengths.map(({ title, text }) => (
+            {services.map(({ title, text }) => (
               <li key={title} className="border-2 border-ink p-7">
                 <h3 className="text-xl font-semibold">{title}</h3>
                 <p className="mt-3 leading-relaxed text-ink/80">{text}</p>

@@ -70,3 +70,9 @@ test('o contorno de foco é visível sobre fundo preto', async ({ page }) => {
   await expect(page.locator('dialog video')).toBeFocused();
   expect(await page.locator('dialog video').evaluate(outline)).toBe('rgb(255, 255, 255)');
 });
+
+test('a tela cheia explica o objetivo da peça', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-media="dia-do-maquiador"]').click();
+  await expect(page.getByRole('dialog')).toContainText('Post de data comemorativa');
+});

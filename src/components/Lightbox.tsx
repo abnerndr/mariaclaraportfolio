@@ -32,7 +32,10 @@ export function Lightbox({ item, onClose }: { item: MediaItem; onClose: () => vo
     >
       <div className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && close()}>
         <div className="flex h-16 shrink-0 items-center justify-between gap-4 px-4">
-          <p className="truncate font-semibold">{item.title}</p>
+          <div className="min-w-0">
+            <p className="truncate font-semibold">{item.title}</p>
+            {item.description && <p className="truncate text-sm text-white/80">{item.description}</p>}
+          </div>
           <button
             type="button"
             onClick={close}
