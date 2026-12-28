@@ -19,7 +19,7 @@ export function Lightbox({ item, onClose }: { item: MediaItem; onClose: () => vo
   // Maior tamanho que cabe na tela sem cortar, descontando a barra do título.
   const ratio = item.width / item.height;
   const fit = {
-    width: `min(100vw - 2rem, (100dvh - 5.5rem) * ${ratio})`,
+    width: `min(100vw - 2rem, (100dvh - var(--bar) - 1.5rem) * ${ratio})`,
     aspectRatio: ratio,
   };
 
@@ -28,13 +28,13 @@ export function Lightbox({ item, onClose }: { item: MediaItem; onClose: () => vo
       ref={ref}
       onClose={onClose}
       aria-label={item.title}
-      className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink text-white"
+      className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink text-white [--bar:5rem] sm:[--bar:4rem]"
     >
       <div className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && close()}>
-        <div className="flex h-16 shrink-0 items-center justify-between gap-4 px-4">
+        <div className="flex h-(--bar) shrink-0 items-center justify-between gap-4 px-4">
           <div className="min-w-0">
             <p className="truncate font-semibold">{item.title}</p>
-            {item.description && <p className="truncate text-sm text-white/80">{item.description}</p>}
+            {item.description && <p className="line-clamp-2 text-sm text-white/80 sm:line-clamp-1">{item.description}</p>}
           </div>
           <button
             type="button"

@@ -27,8 +27,8 @@ export function MediaCard({ item, sizes }: { item: MediaItem; sizes: string }) {
           className="block h-auto w-full transition-opacity duration-200 group-hover:opacity-85"
         />
         {isVideo && (
-          <span className="absolute bottom-3 left-3 grid size-12 place-items-center rounded-full bg-pink text-white">
-            <svg viewBox="0 0 24 24" className="ml-0.5 size-5" fill="currentColor" aria-hidden="true">
+          <span className="absolute bottom-1.5 left-1.5 grid size-8 place-items-center rounded-full bg-pink text-white lg:bottom-3 lg:left-3 lg:size-12">
+            <svg viewBox="0 0 24 24" className="ml-0.5 size-3.5 lg:size-5" fill="currentColor" aria-hidden="true">
               <path d="M6 4v16l14-8z" />
             </svg>
           </span>

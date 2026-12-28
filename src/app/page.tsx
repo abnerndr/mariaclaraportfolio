@@ -19,7 +19,7 @@ const services = [
 ];
 
 const heading = 'font-display text-[clamp(1.5rem,8.4vw,2.25rem)] leading-[1.05] sm:text-5xl lg:text-6xl';
-const section = 'mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28';
+const section = 'mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:py-28';
 
 function Caption({ item }: { item: MediaItem }) {
   return (
@@ -37,8 +37,8 @@ export default function Page() {
 
   return (
     <>
-      <header className="relative overflow-hidden bg-pink lg:h-[min(100svh,58rem)] lg:min-h-[40rem]">
-        <div className="relative aspect-[4/5] max-h-[70svh] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:max-h-none lg:w-[42%]">
+      <header className="relative overflow-hidden bg-pink split:min-h-[34rem] lg:h-[min(100svh,58rem)] lg:min-h-[40rem]">
+        <div className="relative aspect-[4/5] max-h-[70svh] w-full split:absolute split:inset-y-0 split:right-0 split:aspect-auto split:h-full split:max-h-none split:w-[42%] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:max-h-none lg:w-[42%]">
           <Image
             src="/portfolio/retratos/capa.jpg"
             alt="Retrato de Maria Clara Pellegrini segurando pincéis cor-de-rosa diante do rosto"
@@ -52,13 +52,13 @@ export default function Page() {
         {/* A palavra tem 9,95em de largura em Syne: o cálculo faz ela ocupar a tela de margem a margem. */}
         <p
           aria-hidden="true"
-          className="relative -mt-[0.62em] px-5 font-display text-[calc((100vw-2.5rem)/9.95)] leading-none whitespace-nowrap text-white uppercase select-none sm:px-8 sm:text-[calc((100vw-4rem)/9.95)] lg:absolute lg:bottom-8 lg:left-0 lg:mt-0"
+          className="relative -mt-[0.62em] px-5 font-display text-[calc((100vw-2.5rem)/9.95)] leading-none whitespace-nowrap text-white uppercase select-none sm:px-8 sm:text-[calc((100vw-4rem)/9.95)] split:absolute split:bottom-6 split:left-0 split:mt-0 lg:absolute lg:bottom-8 lg:left-0 lg:mt-0"
         >
           Port<span className="text-outline">folio</span>
         </p>
 
-        <div className="relative px-5 pt-8 pb-14 sm:px-8 lg:max-w-[56%] lg:pt-20 lg:pb-0">
-          <h1 className="font-display text-[clamp(1.5rem,8.4vw,2.25rem)] leading-[1.02] text-white sm:text-5xl lg:text-[4.6vw]">{profile.name}</h1>
+        <div className="relative px-5 pt-8 pb-14 sm:px-8 split:max-w-[58%] split:pt-10 split:pb-[calc(10vw+3rem)] lg:max-w-[56%] lg:pt-20 lg:pb-0">
+          <h1 className="font-display text-[clamp(1.5rem,8.4vw,2.25rem)] leading-[1.02] text-white sm:text-5xl split:text-[4.6vw] lg:text-[4.6vw]">{profile.name}</h1>
           <p className="mt-4 text-lg font-semibold">{profile.role}</p>
           <p className="mt-3 max-w-[42ch] text-lg leading-relaxed font-medium lg:text-xl lg:leading-relaxed">{profile.tagline}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -75,9 +75,9 @@ export default function Page() {
       </header>
 
       <main>
-        <section className={`${section} grid items-center gap-12 lg:grid-cols-[1fr_24rem] lg:gap-20`}>
+        <section className={`${section} grid items-center gap-10 sm:gap-12 md:grid-cols-[1fr_15rem] md:gap-10 lg:grid-cols-[1fr_24rem] lg:gap-20`}>
           <div>
-            <h2 className={heading}>Conteúdo para sua marca ser vista, lembrada e procurada.</h2>
+            <h2 className={`${heading} md:max-lg:text-4xl`}>Conteúdo para sua marca ser vista, lembrada e procurada.</h2>
             <div className="mt-8 max-w-[60ch] space-y-4 text-lg leading-relaxed">
               <p>
                 Maria Clara trabalha com marketing digital e cria posts e vídeos para redes sociais, da ideia à
@@ -106,11 +106,11 @@ export default function Page() {
           <div className={section}>
             <h2 className={heading}>Posts para redes sociais</h2>
             {/* A coluna menor é calculada para as duas artes empilhadas terem a altura da maior. */}
-            <div className="mt-12 grid gap-6 md:grid-cols-[1fr_calc((100%-2.7rem)/3)]">
+            <div className="mt-8 sm:mt-12 grid gap-6 md:grid-cols-[1fr_calc((100%-2.7rem)/3)]">
               <MediaCard item={featured} sizes="(min-width: 768px) 66vw, 100vw" />
-              <div className="grid grid-cols-2 gap-6 md:grid-cols-1">
+              <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-1">
                 {otherDesigns.map((item) => (
-                  <MediaCard key={item.id} item={item} sizes="(min-width: 768px) 33vw, 50vw" />
+                  <MediaCard key={item.id} item={item} sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw" />
                 ))}
               </div>
             </div>
@@ -119,7 +119,7 @@ export default function Page() {
 
         <section id="videos" className={section}>
           <h2 className={heading}>Vídeos e reels</h2>
-          <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
+          <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
             {videoItems.map((item) => (
               <figure key={item.id}>
                 <MediaCard item={item} sizes="(min-width: 768px) 25vw, 50vw" />
@@ -136,7 +136,7 @@ export default function Page() {
               O outro lado do trabalho: cor, textura e luz aplicadas ao rosto.
             </p>
             {/* No desktop cada foto cresce na medida da própria proporção, e todas ficam com a mesma altura. */}
-            <div className="mt-12 columns-2 gap-4 md:flex">
+            <div className="mt-8 sm:mt-12 columns-2 gap-4 md:flex">
               {makeupItems.map((item) => (
                 <div
                   key={item.id}
@@ -152,7 +152,7 @@ export default function Page() {
 
         <section className={section}>
           <h2 className={heading}>Como ela pode ajudar</h2>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          <ul className="mt-8 sm:mt-12 grid gap-5 md:grid-cols-3">
             {services.map(({ title, text }) => (
               <li key={title} className="border-2 border-ink p-7">
                 <h3 className="text-xl font-semibold">{title}</h3>

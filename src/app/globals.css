@@ -8,6 +8,9 @@
   --color-ink: #111111;
 }
 
+/* Capa em duas colunas abaixo do desktop: tablets e celulares deitados. */
+@custom-variant split (@media (width < 64rem) and ((width >= 48rem) or (orientation: landscape)));
+
 @layer base {
   html {
     color: var(--color-ink);
