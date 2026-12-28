@@ -20,8 +20,8 @@ Preencha `contact` em `src/data/portfolio.ts`. Cada botão aparece no site quand
 
 ## Adicionar uma arte ou vídeo
 
-1. Coloque o original na raiz do projeto.
+1. Coloque o original em `originais/imagens` ou `originais/videos`.
 2. Inclua o arquivo em `scripts/prepare-media.mjs` e rode `npm run media`. O script reduz imagens, converte vídeos quando pedido (`toH264`) e remove metadados.
 3. Adicione o item em `src/data/portfolio.ts`, com largura e altura da versão gerada em `public/portfolio`.
 
-Os originais ficam fora do git. Guarde uma cópia deles em outro lugar.
+A pasta `originais/` fica fora do git. Guarde uma cópia deles em outro lugar.

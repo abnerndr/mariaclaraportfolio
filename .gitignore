@@ -7,5 +7,4 @@ playwright-report/
 .superpowers/
 .env*
 # mídias originais: ficam só no disco; as versões para web estão em public/portfolio
-/*.jpeg
-/*.mp4
+/originais/

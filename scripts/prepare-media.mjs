@@ -1,4 +1,4 @@
-// Gera as versões para web em public/portfolio a partir dos originais na raiz do projeto.
+// Gera as versões para web em public/portfolio a partir de originais/imagens e originais/videos.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, statSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -6,6 +6,8 @@ import ffmpeg from 'ffmpeg-static';
 import sharp from 'sharp';
 
 const OUT = 'public/portfolio';
+const IMAGES = 'originais/imagens';
+const VIDEOS = 'originais/videos';
 
 const images = {
   'retratos/capa.jpg': 'eu.jpeg',
@@ -44,7 +46,7 @@ const run = (...args) => execFileSync(ffmpeg, ['-v', 'error', '-y', ...args], { 
 
 for (const [file, original] of Object.entries(images)) {
   const path = target(file);
-  await sharp(original)
+  await sharp(`${IMAGES}/${original}`)
     .rotate() // aplica a orientação EXIF antes de descartar os metadados
     .resize(2000, 2000, { fit: 'inside', withoutEnlargement: true })
     .jpeg({ quality: 85, mozjpeg: true })
@@ -54,9 +56,9 @@ for (const [file, original] of Object.entries(images)) {
 
 for (const { name, from, posterAt, codec } of videos) {
   const mp4 = target(`videos/${name}.mp4`);
-  run('-i', from, '-map', '0:v:0', '-map', '0:a:0', ...codec, '-map_metadata', '-1', '-movflags', '+faststart', mp4);
+  run('-i', `${VIDEOS}/${from}`, '-map', '0:v:0', '-map', '0:a:0', ...codec, '-map_metadata', '-1', '-movflags', '+faststart', mp4);
   report(mp4);
   const poster = target(`videos/${name}.jpg`);
-  run('-ss', String(posterAt), '-i', from, '-frames:v', '1', '-vf', "scale='min(720,iw)':-2", '-q:v', '3', poster);
+  run('-ss', String(posterAt), '-i', `${VIDEOS}/${from}`, '-frames:v', '1', '-vf', "scale='min(720,iw)':-2", '-q:v', '3', poster);
   report(poster);
 }

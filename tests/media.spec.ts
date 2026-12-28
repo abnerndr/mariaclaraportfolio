@@ -20,14 +20,15 @@ const videos = ['passo-a-passo', 'combo-formandas', 'festival-de-bolo', 'maquiei
 
 for (const [file, original] of Object.entries(images)) {
   test(`${file} mantém a proporção do original e não carrega metadados`, async () => {
+    const source = `originais/imagens/${original}`;
     expect(existsSync(out(file))).toBe(true);
     const web = await sharp(out(file)).metadata();
     expect(web.exif).toBeUndefined();
     expect(Math.max(web.width, web.height)).toBeLessThanOrEqual(2000);
 
     // Os originais ficam fora do git; num clone novo só dá para checar a versão web.
-    if (!existsSync(original)) return;
-    const src = await sharp(original).metadata();
+    if (!existsSync(source)) return;
+    const src = await sharp(source).metadata();
     expect(Math.abs(web.width / web.height - src.width / src.height)).toBeLessThan(0.01);
   });
 }

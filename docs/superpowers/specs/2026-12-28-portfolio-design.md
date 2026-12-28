@@ -20,7 +20,7 @@ Clicar em qualquer mídia abre em tela cheia.
 - Nenhuma mídia de galeria é cortada.
 - Contatos em um único arquivo; sem dado real, o botão não aparece.
 - Vídeos em H.264 com faststart. Metadados das mídias removidos.
-- Originais intactos na raiz, fora do git.
+- Originais intactos em `originais/`, fora do git.
 - Cores: `#FF1F7D`, `#FFE6F0`, `#111111`, `#FFFFFF`. Fontes: Syne e Inter.
 
 ## Fora do escopo
