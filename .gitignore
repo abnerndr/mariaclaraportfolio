@@ -8,3 +8,5 @@ playwright-report/
 .env*
 # mídias originais: ficam só no disco; as versões para web estão em public/portfolio
 /originais/
+out/
+.wrangler/

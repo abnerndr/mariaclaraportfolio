@@ -44,3 +44,39 @@ for (const name of videos) {
     expect(mp4.length).toBeLessThan(22 * 1024 * 1024);
   });
 }
+
+// O Safari só toca vídeo se o servidor responder pedidos parciais com 206.
+test.describe('entrega de vídeo por partes', () => {
+  const url = '/portfolio/videos/festival-de-bolo.mp4';
+  const file = readFileSync(out('videos/festival-de-bolo.mp4'));
+  const size = file.length;
+
+  for (const [range, start, end] of [
+    ['bytes=0-1', 0, 1],
+    ['bytes=0-', 0, size - 1],
+    ['bytes=1000000-1200000', 1_000_000, 1_200_000],
+    [`bytes=${size - 300}-`, size - 300, size - 1],
+    ['bytes=-500', size - 500, size - 1],
+    [`bytes=${size - 10}-${size + 999}`, size - 10, size - 1],
+  ] as const) {
+    test(range, async ({ request }) => {
+      const res = await request.get(url, { headers: { Range: range } });
+      expect(res.status()).toBe(206);
+      expect(res.headers()['content-range']).toBe(`bytes ${start}-${end}/${size}`);
+      expect(res.headers()['content-type']).toBe('video/mp4');
+      expect((await res.body()).equals(file.subarray(start, end + 1))).toBe(true);
+    });
+  }
+
+  test('trecho além do fim é recusado', async ({ request }) => {
+    const res = await request.get(url, { headers: { Range: `bytes=${size}-` } });
+    expect(res.status()).toBe(416);
+    expect(res.headers()['content-range']).toBe(`bytes */${size}`);
+  });
+
+  test('sem Range vem o arquivo inteiro', async ({ request }) => {
+    const res = await request.get(url);
+    expect(res.status()).toBe(200);
+    expect((await res.body()).equals(file)).toBe(true);
+  });
+});

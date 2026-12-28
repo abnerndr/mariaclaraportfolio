@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mariaclaraportfolio",
+  "compatibility_date": "2026-12-17",
+  // Só os vídeos passam pelo Worker; o resto é entregue direto como arquivo estático.
+  "main": "worker/index.ts",
+  "build": { "command": "node scripts/video-sizes.mjs" },
+  // Limite da Cloudflare: 25 MB por arquivo.
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/portfolio/videos/*"],
+    "not_found_handling": "404-page"
+  }
+}

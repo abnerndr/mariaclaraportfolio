@@ -5,9 +5,13 @@ Página única em Next.js, TypeScript e Tailwind CSS.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build && npm start
+npm run build && npm start   # versão final, como na Cloudflare
 npm test         # precisa de: npx playwright install chromium
 ```
+
+## Publicar
+
+A Cloudflare publica a cada push na `master`, com `npm run build` e `npx wrangler deploy`. A configuração está em `wrangler.jsonc`. Cada arquivo pode ter no máximo 25 MB.
 
 ## Colocar os contatos
 
